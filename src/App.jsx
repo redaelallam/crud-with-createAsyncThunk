@@ -1,22 +1,21 @@
 import { Link, Route, Routes } from "react-router-dom";
 import "./index.css";
 import ListUser from "./ListUser";
+import AddUser from "./AddUser";
+import NotFound from "./NotFound";
 
 export default function App() {
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* --- بداية شريط التنقل (Navbar) --- */}
       <nav className="bg-indigo-600 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* الشعار أو اسم التطبيق */}
             <div className="flex-shrink-0">
               <span className="text-white font-bold text-xl tracking-wider">
                 Gestion Stagiaires
               </span>
             </div>
 
-            {/* روابط التنقل */}
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-4">
                 <Link
@@ -37,17 +36,14 @@ export default function App() {
           </div>
         </div>
       </nav>
-      {/* --- نهاية شريط التنقل --- */}
 
-      {/* --- حاوية المحتوى الرئيسي (Main Content) --- */}
       <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <div className="px-4 py-6 sm:px-0">
           <Routes>
             <Route path={"/"} element={<ListUser />} />
-            {/* <Route path={"/add"} element={<AddUser />} /> */}
-            {/* هذا المسار يستخدم نفس المكون للإضافة، ستحتاج لاستخدام useParams داخله */}
-            {/* <Route path={"/edit/:id"} element={<AddUser />} />
-            <Route path={"*"} element={<NotFound />} /> */}
+            <Route path={"/add"} element={<AddUser />} />
+            <Route path={"/edit/:id"} element={<AddUser />} />
+            <Route path={"*"} element={<NotFound />} />
           </Routes>
         </div>
       </main>

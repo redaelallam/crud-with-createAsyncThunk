@@ -45,16 +45,44 @@ const StudentsSlice = createSlice({
       .addCase(fetchUsers.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error.message;
-      }) // ===== DeleteUser =====
+      })
+      // ===== DeleteUser =====
       .addCase(deleteUser.pending, (state) => {
         state.status = "loading";
       })
       .addCase(deleteUser.fulfilled, (state, action) => {
         state.status = "succeeded";
         state.data = state.data.filter((user) => user.id !== action.payload);
-        console.log(state.data);
       })
       .addCase(deleteUser.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.error.message;
+      })
+
+      // ===== UserUpdate  =====
+      .addCase(userUpdate.pending, (state) => {
+        state.status = "loading";
+      })
+      .addCase(userUpdate.fulfilled, (state, action) => {
+        state.status = "succeeded";
+        state.data = state.data.map((user) =>
+          user.id === action.payload.id ? action.payload : user
+        );
+      })
+      .addCase(userUpdate.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.error.message;
+      })
+
+      // ===== AddUser  =====
+      .addCase(addUser.pending, (state) => {
+        state.status = "loading";
+      })
+      .addCase(addUser.fulfilled, (state, action) => {
+        state.status = "succeeded";
+        state.data.push(action.payload);
+      })
+      .addCase(addUser.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error.message;
       });

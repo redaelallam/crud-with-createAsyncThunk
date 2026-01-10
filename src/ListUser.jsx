@@ -1,21 +1,18 @@
-import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom"; // نحتاج هذا للرابط الخاص بالتعديل
 import { deleteUser, fetchUsers } from "./studentSlice";
 
 export default function ListUser() {
   const dispatch = useDispatch();
-  const { data, status, error } = useSelector((state) => state.Students);
+  const { data } = useSelector((state) => state.Students);
 
   useEffect(() => {
-    if (status == "idle") dispatch(fetchUsers());
-  }, [status, dispatch]);
-
+    dispatch(fetchUsers());
+  }, [dispatch]);
   function handleDeleteUser(user) {
     if (window.confirm(`do you want to delete ${user.nom} ${user.prenom}`)) {
       dispatch(deleteUser(user.id));
-      console.log(user);
     }
   }
   return (
@@ -24,7 +21,6 @@ export default function ListUser() {
         <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
           <div className="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
             <table className="min-w-full divide-y divide-gray-200">
-              {/* --- رأس الجدول --- */}
               <thead className="bg-gray-50">
                 <tr>
                   <th
@@ -54,9 +50,7 @@ export default function ListUser() {
                 </tr>
               </thead>
 
-              {/* --- جسم الجدول --- */}
               <tbody className="bg-white divide-y divide-gray-200">
-                {/* عرض رسالة إذا لم تكن هناك بيانات */}
                 {data.length === 0 && (
                   <tr>
                     <td
@@ -68,16 +62,14 @@ export default function ListUser() {
                   </tr>
                 )}
 
-                {data.map((user) => (
+                {(data || []).map((user) => (
                   <tr
                     key={user.id}
                     className="hover:bg-gray-50 transition duration-150"
                   >
-                    {/* الاسم والنسب */}
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <div className="flex-shrink-0 h-10 w-10">
-                          {/* صورة افتراضية (أفاتار) */}
                           <div className="h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-500 font-bold text-lg">
                             {user.nom.charAt(0).toUpperCase()}
                           </div>
@@ -90,21 +82,17 @@ export default function ListUser() {
                       </div>
                     </td>
 
-                    {/* الإيميل */}
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-900">{user.email}</div>
                     </td>
 
-                    {/* المجموعة (Badge) */}
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
                         {user.groupe}
                       </span>
                     </td>
 
-                    {/* الأزرار (تعديل وحذف) */}
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                      {/* زر التعديل */}
                       <Link
                         to={`/edit/${user.id}`}
                         className="text-indigo-600 hover:text-indigo-900 mr-4 font-bold"
@@ -112,7 +100,6 @@ export default function ListUser() {
                         Éditer
                       </Link>
 
-                      {/* زر الحذف */}
                       <button
                         className="text-red-600 hover:text-red-900 font-bold"
                         onClick={() => handleDeleteUser(user)}
